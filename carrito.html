@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CDN Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+    <!-- CDN Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="style/style.css">
+
+    <title>Carrito - Tienda TodoPC</title>
+</head>
+
+<body>
+    <header class="bg-purple-custom py-2 shadow-sm sticky-top">
+
+        <div class="container d-flex align-items-center justify-content-between">
+
+            <!-- BOTÓN HAMBURGUESA -->
+            <button class="btn text-white d-md-none fs-3 me-2" id="btn-menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- LOGO -->
+            <a href="index.html" class="navbar-brand text-white fw-bold fs-4 mx-auto order-md-1">
+                <i class="fa-solid fa-desktop me-2"></i>TIENDA TODO PC
+            </a>
+
+            <!-- BUSCADOR -->
+            <form class="flex-grow-1 ms-md-3 me-md-3 order-md-0 w-100 d-none d-md-block" role="search">
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
+                    <input type="search" class="form-control border-start-0" placeholder="Buscar productos...">
+                </div>
+            </form>
+
+            <!-- NAV ESCRITORIO -->
+            <nav class="d-none d-md-flex align-items-center gap-4 ms-auto order-md-2">
+
+                <a class="text-white nav-link d-flex align-items-center" href="index.html">
+                    <i class="fa-solid fa-house me-1"></i>Inicio
+                </a>
+
+                <a class="text-white nav-link position-relative d-flex align-items-center" href="carrito.html">
+                    <i class="fa-solid fa-cart-shopping me-1"></i>Carrito
+                    <span id="carrito-contador"
+                        class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger visually-hidden">
+                        0
+                    </span>
+                </a>
+
+                <a class="text-white nav-link d-flex align-items-center" href="registro.html">
+                    <i class="fa-solid fa-user-plus me-1"></i>Registrarse
+                </a>
+
+                <a class="text-white nav-link d-flex align-items-center" href="login.html">
+                    <i class="fa-solid fa-user me-1"></i>Iniciar sesión
+                </a>
+
+            </nav>
+
+        </div>
+
+        <!-- BUSCADOR MOBILE -->
+        <div class="container d-md-none mt-2">
+            <form role="search">
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
+                    <input type="search" class="form-control border-start-0" placeholder="Buscar productos...">
+                </div>
+            </form>
+        </div>
+
+        <!-- MENÚ MOBILE -->
+        <div id="menu-mobile" class="bg-purple-custom p-3 d-none mt-2">
+
+            <a class="text-white nav-link my-2" href="index.html">
+                <i class="fa-solid fa-house me-1"></i>Inicio
+            </a>
+
+            <a class="text-white nav-link my-2 position-relative" href="carrito.html">
+                <i class="fa-solid fa-cart-shopping me-1"></i>Carrito
+                <span id="carrito-contador-mobile" class="badge rounded-pill bg-danger visually-hidden ms-2">0</span>
+                </span>
+            </a>
+
+            <a class="text-white nav-link my-2" href="registro.html">
+                <i class="fa-solid fa-user-plus me-1"></i>Registrarse
+            </a>
+
+            <a class="text-white nav-link my-2" href="login.html">
+                <i class="fa-solid fa-user me-1"></i>Iniciar sesión
+            </a>
+
+        </div>
+
+        <!-- USUARIO -->
+        <div class="container mt-2">
+            <div id="header-usuario" class="d-inline-block">
+                <span id="usuario-logueado" class="d-none" aria-live="polite"></span>
+                <button id="btn-logout" class="btn btn-link text-white d-none">Salir</button>
+            </div>
+        </div>
+
+    </header>
+    <main class="py-5 bg-light">
+
+        <section class="container">
+
+            <h2 class="mb-4 text-center">Tu carrito</h2>
+
+            <!-- Tabla del carrito -->
+            <div class="table-responsive">
+                <table id="lista-carrito" class="table align-middle text-center">
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col">Imagen</th>
+                            <th scope="col">Producto</th>
+                            <th scope="col">Precio</th>
+                            <th scope="col">Cantidad</th>
+                            <th scope="col">Subtotal</th>
+                            <th scope="col">Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <!-- Items generados dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Carrito vacío -->
+            <div id="carrito-vacio" class="alert alert-info my-4 text-center">
+                El carrito está vacío.
+            </div>
+
+            <!-- Total y botón -->
+            <div id="carrito-total-contenedor" class="d-flex justify-content-between align-items-center mt-4">
+                <h4 id="total-carrito" class="m-0">Total: $0</h4>
+
+                <div class="d-flex gap-2">
+                    <button id="btn-checkout" class="btn btn-success">
+                        Proceder al pago
+                    </button>
+
+                    <button id="btn-vaciar-carrito" class="btn btn-danger">
+                        Vaciar carrito
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="py-4">
+        <div class="container text-center">
+            <div class="mb-3">
+                <i class="fa-solid fa-microchip me-2"></i>
+                <strong>Tienda TodoPC</strong>
+            </div>
+            <p class="mb-2">Todo lo que necesitas para tu PC, en un solo lugar.</p>
+            <div class="mb-3">
+                <a href="index.html#inicio" class="text-white me-3"><i class="fa-solid fa-house me-1"></i>Inicio</a>
+                <a href="index.html#productos" class="text-white me-3"><i
+                        class="fa-solid fa-cart-shopping me-1"></i>Productos</a>
+                <a href="index.html#catalogo" class="text-white me-3"><i class="fa-solid fa-list me-1"></i>Catálogo</a>
+                <a href="registro.html" class="text-white me-3"><i
+                        class="fa-solid fa-user-plus me-1"></i>Registrarse</a>
+                <a href="login.html" class="text-white"><i class="fa-solid fa-user me-1"></i>Iniciar sesión</a>
+            </div>
+            <div class="mb-3">
+                <h5>Contactanos</h5>
+                <ul class="list-unstyled">
+                    <li>
+                        <a href="#" class="btn-effect text-white text-decoration-none" aria-label="Twitter oficial">
+                            <i class="fa-brands fa-twitter fa-xl me-2"></i>@TodoPC_OFFICIAL
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="btn-effect text-white text-decoration-none" aria-label="Número de teléfono">
+                            <i class="fa-solid fa-phone fa-xl me-2"></i>0800-555-7923
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="btn-effect text-white text-decoration-none" aria-label="Correo de soporte">
+                            <i class="fa-solid fa-envelope fa-xl me-2"></i>soporte@todopcgaming.com
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <small class="d-block mt-3">© 2025 Tienda TodoPC | Desarrollado por Brandán Fernando Ezequiel</small>
+        </div>
+    </footer>
+
+    <script src="js/shop.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

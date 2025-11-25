@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CDN Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+  <!-- CDN Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="style/style.css">
+
+  <title>Tienda TodoPC - Home</title>
+</head>
+
+<body>
+  <header class="bg-purple-custom py-2 shadow-sm sticky-top">
+
+    <div class="container d-flex align-items-center justify-content-between">
+
+      <!-- BOTÓN HAMBURGUESA -->
+      <button class="btn text-white d-md-none fs-3 me-2" id="btn-menu" aria-controls="menu-mobile"
+        aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <!-- LOGO -->
+      <a href="index.html" class="navbar-brand text-white fw-bold fs-4 mx-auto order-md-1">
+        <i class="fa-solid fa-desktop me-2"></i>TIENDA TODO PC
+      </a>
+
+      <!-- BUSCADOR -->
+      <form class="flex-grow-1 ms-md-3 me-md-3 order-md-0 w-100 d-none d-md-block" role="search">
+        <div class="input-group">
+          <span class="input-group-text bg-white border-end-0">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </span>
+          <input type="search" class="form-control border-start-0" placeholder="Buscar productos...">
+        </div>
+      </form>
+
+      <!-- NAV ESCRITORIO -->
+      <nav class="d-none d-md-flex align-items-center gap-4 ms-auto order-md-2">
+
+        <a class="text-white nav-link d-flex align-items-center" href="index.html">
+          <i class="fa-solid fa-house me-1"></i>Inicio
+        </a>
+
+        <a class="text-white nav-link position-relative d-flex align-items-center" href="carrito.html">
+          <i class="fa-solid fa-cart-shopping me-1"></i>Carrito
+          <span id="carrito-contador"
+            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger visually-hidden">
+            0
+          </span>
+        </a>
+
+        <a class="text-white nav-link d-flex align-items-center" href="registro.html">
+          <i class="fa-solid fa-user-plus me-1"></i>Registrarse
+        </a>
+
+        <a class="text-white nav-link d-flex align-items-center" href="login.html">
+          <i class="fa-solid fa-user me-1"></i>Iniciar sesión
+        </a>
+
+      </nav>
+
+    </div>
+
+    <!-- BUSCADOR MOBILE -->
+    <div class="container d-md-none mt-2">
+      <form role="search">
+        <div class="input-group">
+          <span class="input-group-text bg-white border-end-0">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </span>
+          <input type="search" class="form-control border-start-0" placeholder="Buscar productos...">
+        </div>
+      </form>
+    </div>
+
+    <!-- MENÚ MOBILE -->
+    <div id="menu-mobile" class="bg-purple-custom p-3 d-none mt-2">
+
+      <a class="text-white nav-link my-2" href="index.html">
+        <i class="fa-solid fa-house me-1"></i>Inicio
+      </a>
+
+      <a class="text-white nav-link my-2 position-relative" href="carrito.html">
+        <i class="fa-solid fa-cart-shopping me-1"></i>Carrito
+        <span id="carrito-contador-mobile" class="badge rounded-pill bg-danger visually-hidden ms-2">0</span>
+      </a>
+
+      <a class="text-white nav-link my-2" href="registro.html">
+        <i class="fa-solid fa-user-plus me-1"></i>Registrarse
+      </a>
+
+      <a class="text-white nav-link my-2" href="login.html">
+        <i class="fa-solid fa-user me-1"></i>Iniciar sesión
+      </a>
+
+    </div>
+
+    <!-- USUARIO -->
+    <div class="container mt-2">
+      <div id="header-usuario" class="d-inline-block">
+        <span id="usuario-logueado" class="d-none" aria-live="polite"></span>
+        <button id="btn-logout" class="btn btn-link text-white d-none">Salir</button>
+      </div>
+    </div>
+
+  </header>
+
+
+  <main>
+    <section class="py-4 carrusel-section">
+      <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+
+        <!-- Indicadores -->
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true"
+            aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        </div>
+
+        <!-- Slides -->
+        <div class="carousel-inner">
+
+          <div class="carousel-item active">
+            <img src="imagenes/ofertas.png" class="d-block w-100 img-fluid" alt="OFERTAS DE FIN DE AÑO">
+          </div>
+
+          <div class="carousel-item">
+            <img src="imagenes/componentes.png" class="d-block w-100 img-fluid" alt="Procesador AMD Ryzen 7">
+          </div>
+
+        </div>
+
+        <!-- Flechas -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+          <span class="visually-hidden">Siguiente</span>
+        </button>
+
+      </div>
+    </section>
+
+    <section id="inicio" class="text-center py-5 bg-light">
+      <div class="container">
+        <h2 class="fw-semibold">Bienvenido a Tienda TodoPC</h2>
+        <p class="lead mb-3">
+          En Tienda TodoPC encontrarás todo lo que necesitas para armar o mejorar tu PC. Componentes de alta calidad,
+          precios competitivos y atención personalizada para que tu experiencia sea completa.
+        </p>
+        <p class="mb-0">
+          Explora nuestro catálogo y descubre procesadores, tarjetas gráficas, memorias RAM y mucho más, todo en un
+          mismo lugar.
+        </p>
+      </div>
+    </section>
+
+    <section id="productos" class="products py-4">
+
+      <div class="container text-center">
+        <h2 class="fw-semibold mb-4">Productos destacados</h2>
+
+        <!-- ============================
+         CARRUSEL MÓVIL
+         ============================ -->
+        <div id="carouselProductos" class="carousel slide d-md-none" data-bs-ride="carousel">
+          <div class="carousel-inner">
+
+            <div class="carousel-item active">
+              <div class="card mx-4 shadow-sm">
+                <img src="imagenes/rtx4060.png" class="card-img-top" alt="Tarjeta gráfica RTX 4060" loading="lazy">
+                <div class="card-body">
+                  <h5 class="card-title">NVidia GeForce RTX 4060</h5>
+                  <p class="card-text">8GB de VRAM, ideal para jugadores profesionales.</p>
+                  <p class="fw-bold fs-5">$598.000</p>
+                  <a href="#" class="btn btn-primary btn-agregar" data-id="1" data-nombre="NVIDIA GeForce RTX 4060"
+                    data-precio="598000" data-image="imagenes/rtx4060.png">Añadir al carrito</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="card mx-4 shadow-sm">
+                <img src="imagenes/ram16gb.png" class="card-img-top" alt="Memoria RAM DDR5 de 16GB" loading="lazy">
+                <div class="card-body">
+                  <h5 class="card-title">Memoria RAM 16GB DDR5</h5>
+                  <p class="card-text">Ideal para multitarea intensa.</p>
+                  <p class="fw-bold fs-5">$98.000</p>
+                  <a href="#" class="btn btn-primary btn-agregar" data-id="2" data-nombre="Memoria RAM DDR5 16GB"
+                    data-precio="98000" data-image="imagenes/ram16gb.png">Añadir al carrito</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="card mx-4 shadow-sm">
+                <img src="imagenes/ryzen7.png" class="card-img-top" alt="Procesador AMD Ryzen 7" loading="lazy">
+                <div class="card-body">
+                  <h5 class="card-title">Procesador AMD Ryzen 7</h5>
+                  <p class="card-text">8 núcleos, 16 hilos.</p>
+                  <p class="fw-bold fs-5">$583.000</p>
+                  <a href="#" class="btn btn-primary btn-agregar" data-id="3" data-nombre="AMD Ryzen 7"
+                    data-precio="583000" data-image="imagenes/ryzen7.png">Añadir al carrito</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <button class="carousel-control-prev" type="button" data-bs-target="#carouselProductos" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carouselProductos" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+
+        <!-- ============================
+         GRID ESCRITORIO
+         ============================ -->
+        <div class="row g-4 justify-content-center d-none d-md-flex">
+
+          <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+              <img src="imagenes/rtx4060.png" class="card-img-top" alt="Tarjeta gráfica RTX 4060" loading="lazy">
+              <div class="card-body">
+                <h5 class="card-title">NVidia GeForce RTX 4060</h5>
+                <p class="card-text">Tarjeta gráfica NVidia RTX 4060 con 8GB de VRAM, ideal para jugadores
+                  profesionales.</p>
+                <p class="card-text fw-bold mt-auto fs-5">$598.000</p>
+
+                <a href="#" class="btn btn-primary btn-agregar" data-id="1" data-nombre="NVIDIA GeForce RTX 4060"
+                  data-precio="598000" data-image="imagenes/rtx4060.png">Añadir al carrito</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+              <img src="imagenes/ram16gb.png" class="card-img-top" alt="Memoria RAM DDR5 de 16GB" loading="lazy">
+              <div class="card-body">
+                <h5 class="card-title">Memoria RAM 16GB DDR5</h5>
+                <p class="card-text">16GB DDR5 de alta velocidad, ideal para multitarea intensa y productividad.</p>
+                <p class="card-text fw-bold mt-auto fs-5">$98.000</p>
+
+                <a href="#" class="btn btn-primary btn-agregar" data-id="2" data-nombre="Memoria RAM DDR5 16GB"
+                  data-precio="98000" data-image="imagenes/ram16gb.png">Añadir al carrito</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+              <img src="imagenes/ryzen7.png" class="card-img-top" alt="Procesador AMD Ryzen 7" loading="lazy">
+              <div class="card-body">
+                <h5 class="card-title">Procesador AMD Ryzen 7</h5>
+                <p class="card-text">Rendimiento superior con 8 núcleos y 16 hilos. Gráficos integrados para mayor
+                  eficiencia.</p>
+                <p class="card-text fw-bold mt-auto fs-5">$583.000</p>
+
+                <a href="#" class="btn btn-primary btn-agregar" data-id="3" data-nombre="AMD Ryzen 7"
+                  data-precio="583000" data-image="imagenes/ryzen7.png">Añadir al carrito</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+              <img src="imagenes/inteli9.jpeg" class="card-img-top" alt="Intel Core i9" loading="lazy">
+              <div class="card-body">
+                <h5 class="card-title">Intel Core i9</h5>
+                <p class="card-text">Última generación con 8 núcleos y 16 hilos, con velocidades de hasta 5.8GHz.</p>
+                <p class="card-text fw-bold mt-auto fs-5">$955.399</p>
+
+                <a href="#" class="btn btn-primary btn-agregar" data-id="4" data-nombre="Intel Core i9"
+                  data-precio="955399" data-image="imagenes/inteli9.jpeg">Añadir al carrito</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+              <img src="imagenes/rtx5090.jpeg" class="card-img-top" alt="Tarjeta gráfica RTX 5090" loading="lazy">
+              <div class="card-body">
+                <h5 class="card-title">NVidia GeForce RTX 5090</h5>
+                <p class="card-text">Raytracing con soporte para DLSS 4 y sobrados 32GB de VRAM, para juegos de última
+                  generación, Deep Learning de IAs o renderizados profesionales.</p>
+                <p class="card-text fw-bold mt-auto fs-5">$5.628.000</p>
+
+                <a href="#" class="btn btn-primary btn-agregar" data-id="5" data-nombre="NVIDIA GeForce RTX 5090"
+                  data-precio="5628000" data-image="imagenes/rtx5090.jpeg">Añadir al carrito</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+              <img src="imagenes/samsungssd2tb.webp" class="card-img-top"
+                alt="Disco de estado sólido Samsung 2 Terabytes" loading="lazy">
+              <div class="card-body">
+                <h5 class="card-title">SSD Samsung 2TB</h5>
+                <p class="card-text">2 Terabytes de espacio rápido y longevo.</p>
+                <p class="card-text fw-bold mt-auto fs-5">$416.000</p>
+
+                <a href="#" class="btn btn-primary btn-agregar" data-id="6"
+                  data-nombre="Disco de estado sólido Samsung 2 Terabytes" data-precio="416000"
+                  data-image="imagenes/samsungssd2tb.webp">Añadir al carrito</a>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+    </section>
+
+
+    <section id="catalogo" class="text-center py-5 bg-light">
+      <div class="container">
+        <h2 class="fw-semibold mb-3">Catálogo completo</h2>
+        <p class="lead mb-4">Explora nuestro catálogo completo de productos y encuentra todo lo que necesitas para tu
+          PC.</p>
+        <button class="btn btn-primary" onclick="location.href='index.html#inicio'">Ver catálogo</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-4">
+    <div class="container text-center">
+      <div class="mb-3">
+        <i class="fa-solid fa-microchip me-2"></i>
+        <strong>Tienda TodoPC</strong>
+      </div>
+      <p class="mb-2">Todo lo que necesitas para tu PC, en un solo lugar.</p>
+      <div class="mb-3">
+        <a href="index.html#inicio" class="text-white me-3"><i class="fa-solid fa-house me-1"></i>Inicio</a>
+        <a href="index.html#productos" class="text-white me-3"><i
+            class="fa-solid fa-cart-shopping me-1"></i>Productos</a>
+        <a href="index.html#catalogo" class="text-white me-3"><i class="fa-solid fa-list me-1"></i>Catálogo</a>
+        <a href="registro.html" class="text-white me-3"><i class="fa-solid fa-user-plus me-1"></i>Registrarse</a>
+        <a href="login.html" class="text-white"><i class="fa-solid fa-user me-1"></i>Iniciar sesión</a>
+      </div>
+      <div class="mb-3">
+        <h5>Contactanos</h5>
+        <ul class="list-unstyled">
+          <li>
+            <a href="#" class="btn-effect text-white text-decoration-none" aria-label="Twitter oficial">
+              <i class="fa-brands fa-twitter fa-xl me-2"></i>@TodoPC_OFFICIAL
+            </a>
+          </li>
+          <li>
+            <a href="#" class="btn-effect text-white text-decoration-none" aria-label="Número de teléfono">
+              <i class="fa-solid fa-phone fa-xl me-2"></i>0800-555-7923
+            </a>
+          </li>
+          <li>
+            <a href="#" class="btn-effect text-white text-decoration-none" aria-label="Correo de soporte">
+              <i class="fa-solid fa-envelope fa-xl me-2"></i>soporte@todopcgaming.com
+            </a>
+          </li>
+        </ul>
+      </div>
+      <small class="d-block mt-3">© 2025 Tienda TodoPC | Desarrollado por Brandán Fernando Ezequiel</small>
+    </div>
+  </footer>
+
+  <script src="js/shop.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+
+</body>
+
+</html>
